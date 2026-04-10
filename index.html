@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Shyam Sundar — Backend Engineer building scalable architectures, AI systems, and quiet infrastructure." />
+  <meta property="og:title" content="Shyam Sundar — Backend Engineer & Systems Thinker" />
+  <meta property="og:description" content="Backend engineer focused on scalable architectures, AI systems, and clarity under pressure." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://cyberhades21.github.io" />
+  <title>Shyam Sundar — Backend Engineer & Systems Thinker</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;300;400;500;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            "navy":        "#0B1A2B",
+            "muted":       "#475569",
+            "primary":     "#0058bf",
+            "primary-mid": "#006fef",
+            "sky-top":     "#0077FF",
+            "sky-mid":     "#3399FF",
+            "sky-low":     "#A6D4FF",
+            "surface":     "#f7f9fb",
+            "surface-low": "#f2f4f6",
+            "white":       "#ffffff",
+            "outline":     "#c1c6d7",
+          },
+          fontFamily: {
+            sans: ["Inter", "system-ui", "sans-serif"],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: "Inter", sans-serif;
+      background-color: #f7f9fb;
+      color: #0B1A2B;
+    }
+
+    .material-symbols-outlined {
+      font-variation-settings: "FILL" 0, "wght" 300, "GRAD" 0, "opsz" 24;
+    }
+
+    /* Hero gradient */
+    .sky-gradient {
+      background: linear-gradient(160deg, #0077FF 0%, #3399FF 50%, #A6D4FF 100%);
+    }
+
+    /* Glassmorphism nav */
+    .glass-nav {
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+    }
+
+    /* Horizon scroll progress bar */
+    .horizon-bar {
+      height: 2px;
+      background: linear-gradient(90deg, #0077FF, #A6D4FF);
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 0%;
+      z-index: 200;
+      transition: width 80ms linear;
+    }
+
+    /* Ambient blue shadow */
+    .ambient-shadow {
+      box-shadow: 0 20px 50px rgba(0, 88, 191, 0.06);
+    }
+
+    /* Fade-up scroll animation */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.6s cubic-bezier(0.4, 0, 0.2, 1),
+                  transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ring-6 utility (not in Tailwind default) */
+    .ring-6 { --tw-ring-offset-width: 6px; box-shadow: 0 0 0 6px var(--tw-ring-color, #f7f9fb); }
+
+    /* Stagger delays */
+    .delay-1 { transition-delay: 100ms; }
+    .delay-2 { transition-delay: 200ms; }
+    .delay-3 { transition-delay: 300ms; }
+    .delay-4 { transition-delay: 400ms; }
+
+    /* Expanding underline on project card hover */
+    .expand-line {
+      height: 1px;
+      width: 0;
+      background-color: #0058bf;
+      transition: width 500ms cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .project-card:hover .expand-line {
+      width: 100%;
+    }
+
+    /* Nav link active state */
+    .nav-link {
+      color: #475569;
+      transition: color 300ms cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .nav-link:hover,
+    .nav-link.active {
+      color: #0B1A2B;
+    }
+
+    /* Hero text fade-in */
+    @keyframes heroFade {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .hero-line-1 { animation: heroFade 0.8s cubic-bezier(0.4,0,0.2,1) 0.1s both; }
+    .hero-line-2 { animation: heroFade 0.8s cubic-bezier(0.4,0,0.2,1) 0.3s both; }
+    .hero-line-3 { animation: heroFade 0.8s cubic-bezier(0.4,0,0.2,1) 0.55s both; }
+  </style>
+</head>
+
+<body class="selection:bg-[#006fef] selection:text-white">
+
+  <!-- Horizon scroll progress bar -->
+  <div id="horizon" class="horizon-bar"></div>
+
+  <!-- Navigation -->
+  <header class="fixed top-0 w-full z-50 bg-white/80 glass-nav ambient-shadow">
+    <nav class="flex justify-between items-center max-w-7xl mx-auto px-6 md:px-8 py-5">
+      <a href="#" class="text-lg font-bold tracking-tighter text-navy">Shyam Sundar</a>
+
+      <div class="hidden md:flex items-center space-x-10">
+        <a href="#systems"    class="nav-link text-sm font-light tracking-wide">Systems</a>
+        <a href="#thinking"   class="nav-link text-sm font-light tracking-wide">Thinking</a>
+        <a href="#experience" class="nav-link text-sm font-light tracking-wide">Experience</a>
+      </div>
+
+      <a href="#contact" class="text-sm font-medium text-primary hover:opacity-75 transition-opacity duration-300">
+        Connect
+      </a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ─── HERO ──────────────────────────────────────────────────────────── -->
+    <section class="sky-gradient min-h-screen flex flex-col items-center justify-center text-white px-6 md:px-8 pt-20">
+      <div class="max-w-3xl text-center space-y-8">
+        <h1 class="hero-line-1 text-[2.75rem] md:text-[4.25rem] font-extrabold tracking-tighter leading-[1.08]">
+          I design systems that remain<br class="hidden md:block" /> clear under pressure.
+        </h1>
+        <p class="hero-line-2 text-base md:text-lg font-light opacity-90 tracking-wide max-w-xl mx-auto leading-relaxed">
+          Backend engineer building scalable architectures, AI systems, and quiet infrastructure.
+        </p>
+        <p class="hero-line-3 text-sm md:text-base font-light opacity-60 max-w-md mx-auto leading-loose tracking-wide">
+          The strongest structures are the ones you stop noticing.<br />They just hold.
+        </p>
+      </div>
+
+      <!-- Scroll cue -->
+      <div class="absolute bottom-12 left-1/2 -translate-x-1/2 opacity-40 hero-line-3">
+        <span class="material-symbols-outlined text-white text-2xl">keyboard_arrow_down</span>
+      </div>
+    </section>
+
+    <!-- ─── SYSTEMS ───────────────────────────────────────────────────────── -->
+    <section id="systems" class="py-20 md:py-32 px-6 md:px-8 bg-surface">
+      <div class="max-w-7xl mx-auto">
+
+        <div class="mb-20 md:mb-24 fade-up">
+          <span class="text-xs uppercase tracking-[0.3em] text-muted font-semibold">Selected Systems</span>
+          <h2 class="text-3xl md:text-4xl font-light tracking-tight mt-4 text-navy">What I've Built</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-16 md:gap-24 items-start">
+
+          <!-- Atlas AI -->
+          <a href="https://github.com/cyberhades21/atlas-ai"
+             target="_blank" rel="noopener noreferrer"
+             class="project-card group block fade-up delay-1">
+            <div class="bg-surface-low mb-8 p-8 overflow-hidden">
+              <div class="flex items-center gap-3 mb-6">
+                <span class="material-symbols-outlined text-primary text-2xl opacity-60">neurology</span>
+                <span class="text-xs uppercase tracking-[0.2em] text-muted font-semibold">AI / Local Inference</span>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <span class="text-xs font-medium px-3 py-1.5 bg-white text-primary border border-outline/40 rounded-sm">FastAPI</span>
+                <span class="text-xs font-medium px-3 py-1.5 bg-white text-primary border border-outline/40 rounded-sm">Ollama</span>
+                <span class="text-xs font-medium px-3 py-1.5 bg-white text-primary border border-outline/40 rounded-sm">ChromaDB</span>
+                <span class="text-xs font-medium px-3 py-1.5 bg-white text-primary border border-outline/40 rounded-sm">Python</span>
+                <span class="text-xs font-medium px-3 py-1.5 bg-white text-muted border border-outline/40 rounded-sm">RAG</span>
+                <span class="text-xs font-medium px-3 py-1.5 bg-white text-muted border border-outline/40 rounded-sm">Vector DB</span>
+              </div>
+            </div>
+            <h3 class="text-xl md:text-2xl font-medium tracking-tight mb-2 text-navy">Atlas AI</h3>
+            <p class="text-muted font-light mb-3 leading-relaxed">
+              A local RAG-based knowledge assistant that indexes documents and answers questions entirely offline.
+            </p>
+            <p class="text-muted font-light text-sm leading-relaxed">
+              No cloud dependency. Your knowledge stays yours.
+            </p>
+            <div class="expand-line mt-6"></div>
+          </a>
+
+          <!-- Sensor-Based Doorbell -->
+          <a href="https://github.com/cyberhades21/Sensor-Based-Doorbell-with-keyless-Unlock"
+             target="_blank" rel="noopener noreferrer"
+             class="project-card group block md:mt-32 fade-up delay-2">
+            <div class="bg-surface-low mb-8 p-8 overflow-hidden">
+              <div class="flex items-center gap-3 mb-6">
+                <span class="material-symbols-outlined text-primary text-2xl opacity-60">sensors</span>
+                <span class="text-xs uppercase tracking-[0.2em] text-muted font-semibold">IoT / Edge</span>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <span class="text-xs font-medium px-3 py-1.5 bg-white text-primary border border-outline/40 rounded-sm">Raspberry Pi</span>
+                <span class="text-xs font-medium px-3 py-1.5 bg-white text-primary border border-outline/40 rounded-sm">Python</span>
+                <span class="text-xs font-medium px-3 py-1.5 bg-white text-primary border border-outline/40 rounded-sm">PHP</span>
+                <span class="text-xs font-medium px-3 py-1.5 bg-white text-muted border border-outline/40 rounded-sm">GPIO</span>
+                <span class="text-xs font-medium px-3 py-1.5 bg-white text-muted border border-outline/40 rounded-sm">RTSP</span>
+                <span class="text-xs font-medium px-3 py-1.5 bg-white text-muted border border-outline/40 rounded-sm">Pushbullet</span>
+              </div>
+            </div>
+            <h3 class="text-xl md:text-2xl font-medium tracking-tight mb-2 text-navy">Sensor Doorbell</h3>
+            <p class="text-muted font-light mb-3 leading-relaxed">
+              IoT smart home security with vibration detection, camera capture, and remote keyless unlock.
+            </p>
+            <p class="text-muted font-light text-sm leading-relaxed">
+              Runs on a Raspberry Pi Zero 2 W. Physical computing at the edge.
+            </p>
+            <div class="expand-line mt-6"></div>
+          </a>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── THINKING ──────────────────────────────────────────────────────── -->
+    <section id="thinking" class="py-20 md:py-32 bg-surface-low">
+      <div class="max-w-7xl mx-auto px-6 md:px-8 grid grid-cols-1 md:grid-cols-3 gap-12 md:gap-16">
+
+        <div class="md:col-span-1 fade-up">
+          <span class="text-xs uppercase tracking-[0.3em] text-muted font-semibold">Thinking</span>
+          <h2 class="text-3xl md:text-4xl font-light tracking-tight mt-4 text-navy leading-tight">
+            Notes on<br />Building Well
+          </h2>
+        </div>
+
+        <div class="md:col-span-2 space-y-16 md:space-y-24">
+
+          <div class="max-w-xl fade-up delay-1">
+            <span class="text-xs text-primary font-bold tracking-[0.25em] block mb-4">01 / SIMPLICITY</span>
+            <p class="text-lg md:text-xl font-light leading-relaxed text-navy italic">
+              "Complexity grows naturally. Simplicity must be maintained."
+            </p>
+          </div>
+
+          <div class="max-w-xl md:ml-auto fade-up delay-2">
+            <span class="text-xs text-primary font-bold tracking-[0.25em] block mb-4">02 / RESILIENCE</span>
+            <p class="text-lg md:text-xl font-light leading-relaxed text-navy italic">
+              "Systems fail at the edges, not at the center."
+            </p>
+          </div>
+
+          <div class="max-w-xl fade-up delay-3">
+            <span class="text-xs text-primary font-bold tracking-[0.25em] block mb-4">03 / INTENTION</span>
+            <p class="text-lg md:text-xl font-light leading-relaxed text-navy italic">
+              "The best architecture is the one that disappears. You use it every day and never think about it."
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── CAPABILITIES & EXPERIENCE ────────────────────────────────────── -->
+    <section id="experience" class="py-20 md:py-32 px-6 md:px-8 bg-surface">
+      <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-20 md:gap-32">
+
+        <!-- Capabilities -->
+        <div class="space-y-10 fade-up">
+          <div>
+            <span class="text-xs uppercase tracking-[0.3em] text-muted font-semibold">Capabilities</span>
+            <h2 class="text-3xl font-light tracking-tight mt-4 text-navy">What I Do</h2>
+          </div>
+          <ul class="space-y-8">
+            <li class="flex items-baseline space-x-6">
+              <span class="text-primary text-sm font-bold shrink-0">01</span>
+              <div>
+                <h4 class="font-medium text-navy">Systems Design</h4>
+                <p class="text-muted font-light text-sm mt-1">Distributed architectures, API design, scalable backends.</p>
+              </div>
+            </li>
+            <li class="flex items-baseline space-x-6">
+              <span class="text-primary text-sm font-bold shrink-0">02</span>
+              <div>
+                <h4 class="font-medium text-navy">Backend Engineering</h4>
+                <p class="text-muted font-light text-sm mt-1">Java, Spring Boot, Python, FastAPI, Node.js.</p>
+              </div>
+            </li>
+            <li class="flex items-baseline space-x-6">
+              <span class="text-primary text-sm font-bold shrink-0">03</span>
+              <div>
+                <h4 class="font-medium text-navy">AI Systems</h4>
+                <p class="text-muted font-light text-sm mt-1">RAG pipelines, vector embeddings, local LLM infrastructure.</p>
+              </div>
+            </li>
+            <li class="flex items-baseline space-x-6">
+              <span class="text-primary text-sm font-bold shrink-0">04</span>
+              <div>
+                <h4 class="font-medium text-navy">Salesforce Development</h4>
+                <p class="text-muted font-light text-sm mt-1">Apex, LWC, API integrations, integration procedures and platform architecture.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Experience Timeline -->
+        <div class="space-y-10 fade-up delay-1">
+          <div>
+            <span class="text-xs uppercase tracking-[0.3em] text-muted font-semibold">Journey</span>
+            <h2 class="text-3xl font-light tracking-tight mt-4 text-navy">Experience</h2>
+          </div>
+          <div class="grid grid-cols-2 gap-8 items-start">
+
+            <!-- Left: work timeline -->
+            <div>
+              <p class="text-xs uppercase tracking-[0.2em] text-muted font-semibold mb-6">Work</p>
+              <div class="relative pl-8">
+                <div class="absolute left-0 top-0 bottom-0 w-px bg-outline/30"></div>
+
+                <div class="relative pb-16">
+                  <div class="absolute -left-[34px] top-1.5 w-2 h-2 rounded-full bg-primary ring-8 ring-surface"></div>
+                  <span class="text-xs text-muted mb-1.5 block tracking-wide">2026 — Present</span>
+                  <h4 class="font-bold text-base text-navy">Development Engineer 2</h4>
+                  <p class="text-primary font-medium text-sm mt-0.5">Comcast</p>
+                </div>
+
+                <div class="relative">
+                  <div class="absolute -left-[34px] top-1.5 w-2 h-2 rounded-full bg-outline ring-8 ring-surface"></div>
+                  <span class="text-xs text-muted mb-1.5 block tracking-wide">2024 — 2026</span>
+                  <h4 class="font-bold text-base text-navy">Development Engineer 1</h4>
+                  <p class="text-primary font-medium text-sm mt-0.5">Comcast</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: independent track -->
+            <div>
+              <p class="text-xs uppercase tracking-[0.2em] text-muted font-semibold mb-6">Independent</p>
+              <div class="relative pl-8">
+                <div class="absolute left-0 top-0 bottom-0 w-px border-l border-dashed border-outline/40"></div>
+
+                <div class="relative pb-10">
+                  <div class="absolute -left-[34px] top-1.5 w-2 h-2 rounded-full bg-[#3399FF]/70 ring-4 ring-surface"></div>
+                  <span class="text-xs text-muted mb-1.5 block tracking-wide">2026 — Present</span>
+                  <h4 class="font-bold text-sm text-navy">Agent Swarms &amp; Simulation</h4>
+                  <ul class="mt-2 space-y-1">
+                    <li class="text-muted font-light text-xs leading-relaxed flex items-start gap-1.5">
+                      <span class="text-[#3399FF] shrink-0">·</span>Agent swarms with influence graphs
+                    </li>
+                    <li class="text-muted font-light text-xs leading-relaxed flex items-start gap-1.5">
+                      <span class="text-[#3399FF] shrink-0">·</span>Real-time simulation &amp; emergent behavior
+                    </li>
+                    <li class="text-muted font-light text-xs leading-relaxed flex items-start gap-1.5">
+                      <span class="text-[#3399FF] shrink-0">·</span>LLM orchestration at scale
+                    </li>
+                  </ul>
+                </div>
+
+                <div class="relative pb-10">
+                  <div class="absolute -left-[34px] top-1.5 w-2 h-2 rounded-full bg-[#3399FF]/50 ring-4 ring-surface"></div>
+                  <span class="text-xs text-muted mb-1.5 block tracking-wide">2025</span>
+                  <h4 class="font-bold text-sm text-navy">Exploring AI Systems</h4>
+                  <p class="text-muted font-light text-xs mt-1 leading-relaxed">
+                    Local LLMs, RAG pipelines, multi-agent simulations.
+                  </p>
+                </div>
+
+                <div class="relative pb-10">
+                  <div class="absolute -left-[34px] top-1.5 w-2 h-2 rounded-full bg-[#3399FF]/35 ring-4 ring-surface"></div>
+                  <span class="text-xs text-muted mb-1.5 block tracking-wide">2022</span>
+                  <h4 class="font-bold text-sm text-navy">IoT &amp; Physical Systems</h4>
+                  <ul class="mt-2 space-y-1">
+                    <li class="text-muted font-light text-xs leading-relaxed flex items-start gap-1.5">
+                      <span class="text-[#3399FF] shrink-0">·</span>Sensor-driven access control on Raspberry Pi
+                    </li>
+                    <li class="text-muted font-light text-xs leading-relaxed flex items-start gap-1.5">
+                      <span class="text-[#3399FF] shrink-0">·</span>GPIO, solenoid locks, vibration detection
+                    </li>
+                    <li class="text-muted font-light text-xs leading-relaxed flex items-start gap-1.5">
+                      <span class="text-[#3399FF] shrink-0">·</span>RTSP camera streaming &amp; push notifications
+                    </li>
+                  </ul>
+                </div>
+
+                <div class="relative">
+                  <div class="absolute -left-[34px] top-1.5 w-2 h-2 rounded-full bg-[#3399FF]/20 ring-4 ring-surface"></div>
+                  <span class="text-xs text-muted mb-1.5 block tracking-wide">2020</span>
+                  <h4 class="font-bold text-sm text-navy">ML Foundations</h4>
+                  <ul class="mt-2 space-y-1">
+                    <li class="text-muted font-light text-xs leading-relaxed flex items-start gap-1.5">
+                      <span class="text-[#3399FF] shrink-0">·</span>Supervised &amp; unsupervised algorithms
+                    </li>
+                    <li class="text-muted font-light text-xs leading-relaxed flex items-start gap-1.5">
+                      <span class="text-[#3399FF] shrink-0">·</span>Regression, decision trees, clustering
+                    </li>
+                    <li class="text-muted font-light text-xs leading-relaxed flex items-start gap-1.5">
+                      <span class="text-[#3399FF] shrink-0">·</span>Neural networks &amp; gradient descent
+                    </li>
+                  </ul>
+                </div>
+
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ─── CONTACT ───────────────────────────────────────────────────────── -->
+    <section id="contact" class="py-32 md:py-48 px-6 md:px-8 flex flex-col items-center justify-center text-center">
+      <div class="max-w-2xl space-y-10 fade-up">
+        <h2 class="text-3xl md:text-5xl font-light tracking-tight leading-tight text-navy">
+          Open to meaningful work<br />and <span class="text-primary italic">interesting systems.</span>
+        </h2>
+        <p class="text-muted font-light text-sm md:text-base max-w-sm mx-auto leading-relaxed">
+          If you're building something that values clarity and long-term thinking, let's talk.
+        </p>
+
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-8 pt-4">
+
+          <!-- GitHub -->
+          <a href="https://github.com/cyberhades21"
+             target="_blank" rel="noopener noreferrer"
+             class="flex items-center space-x-3 text-muted hover:text-navy transition-colors duration-300 group">
+            <svg class="w-5 h-5 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/>
+            </svg>
+            <span class="text-sm font-light group-hover:text-primary transition-colors duration-300">GitHub</span>
+          </a>
+
+          <!-- LinkedIn -->
+          <a href="https://www.linkedin.com/in/shyamsundar2101/"
+             target="_blank" rel="noopener noreferrer"
+             class="flex items-center space-x-3 text-muted hover:text-navy transition-colors duration-300 group">
+            <svg class="w-5 h-5 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+            </svg>
+            <span class="text-sm font-light group-hover:text-primary transition-colors duration-300">LinkedIn</span>
+          </a>
+
+          <!-- Email -->
+          <a href="mailto:shyamsundar2101@gmail.com"
+             class="flex items-center space-x-3 text-muted hover:text-navy transition-colors duration-300 group">
+            <span class="material-symbols-outlined text-xl shrink-0">mail</span>
+            <span class="text-sm font-light group-hover:text-primary transition-colors duration-300">Email</span>
+          </a>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ─── FOOTER ────────────────────────────────────────────────────────── -->
+  <footer class="w-full py-10 bg-surface-low">
+    <div class="flex flex-col md:flex-row justify-between items-center gap-4 max-w-7xl mx-auto px-6 md:px-8">
+      <div class="text-xs tracking-wide text-muted">
+        &copy; 2026 Shyam Sundar. Built with intentionality.
+      </div>
+      <div class="text-xs tracking-wide text-muted">
+        Software Engineer &middot; AI Builder &middot; Curious Systems Thinker
+      </div>
+    </div>
+  </footer>
+
+  <!-- ─── SCRIPTS ───────────────────────────────────────────────────────── -->
+  <script>
+    // ── Horizon scroll progress bar ──────────────────────────────────────
+    const horizon = document.getElementById("horizon");
+
+    function updateHorizon() {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      horizon.style.width = pct + "%";
+    }
+
+    // ── Fade-up on scroll (IntersectionObserver) ─────────────────────────
+    const fadeEls = document.querySelectorAll(".fade-up");
+    const fadeObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            fadeObserver.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: "0px 0px -32px 0px" }
+    );
+    fadeEls.forEach((el) => fadeObserver.observe(el));
+
+    // ── Active nav link on scroll ────────────────────────────────────────
+    const sections = document.querySelectorAll("section[id]");
+    const navLinks = document.querySelectorAll("nav a[href^='#']");
+
+    function updateNav() {
+      const scrollMid = window.scrollY + window.innerHeight * 0.4;
+      let active = null;
+      sections.forEach((sec) => {
+        if (scrollMid >= sec.offsetTop) active = sec.id;
+      });
+      navLinks.forEach((link) => {
+        const href = link.getAttribute("href").replace("#", "");
+        link.classList.toggle("active", href === active);
+      });
+    }
+
+    // ── Smooth scroll for in-page nav links ──────────────────────────────
+    navLinks.forEach((link) => {
+      link.addEventListener("click", (e) => {
+        const target = document.querySelector(link.getAttribute("href"));
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      });
+    });
+
+    // ── Throttled scroll handler ─────────────────────────────────────────
+    let ticking = false;
+    window.addEventListener("scroll", () => {
+      if (!ticking) {
+        requestAnimationFrame(() => {
+          updateHorizon();
+          updateNav();
+          ticking = false;
+        });
+        ticking = true;
+      }
+    });
+
+    // Initial run
+    updateHorizon();
+    updateNav();
+
+  </script>
+
+</body>
+</html>
