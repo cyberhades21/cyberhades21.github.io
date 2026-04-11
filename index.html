@@ -144,15 +144,31 @@
       <a href="#" class="text-lg font-bold tracking-tighter text-navy">Shyam Sundar</a>
 
       <div class="hidden md:flex items-center space-x-10">
+        <a href="#about"      class="nav-link text-sm font-light tracking-wide">About</a>
         <a href="#systems"    class="nav-link text-sm font-light tracking-wide">Systems</a>
         <a href="#thinking"   class="nav-link text-sm font-light tracking-wide">Thinking</a>
         <a href="#experience" class="nav-link text-sm font-light tracking-wide">Experience</a>
       </div>
 
-      <a href="#contact" class="text-sm font-medium text-primary hover:opacity-75 transition-opacity duration-300">
-        Connect
-      </a>
+      <div class="flex items-center gap-4">
+        <a href="#contact" class="text-sm font-medium text-primary hover:opacity-75 transition-opacity duration-300">
+          Connect
+        </a>
+        <!-- Hamburger: mobile only -->
+        <button id="nav-toggle" class="md:hidden flex items-center justify-center text-navy hover:text-primary transition-colors duration-300" aria-label="Toggle navigation">
+          <span class="material-symbols-outlined text-2xl" id="nav-icon">menu</span>
+        </button>
+      </div>
     </nav>
+
+    <!-- Mobile menu -->
+    <div id="nav-menu" class="hidden md:hidden bg-white/95 glass-nav border-t border-outline/20 px-6 py-4 flex flex-col space-y-4">
+      <a href="#about"      class="nav-link text-sm font-light tracking-wide py-1">About</a>
+      <a href="#systems"    class="nav-link text-sm font-light tracking-wide py-1">Systems</a>
+      <a href="#thinking"   class="nav-link text-sm font-light tracking-wide py-1">Thinking</a>
+      <a href="#experience" class="nav-link text-sm font-light tracking-wide py-1">Experience</a>
+      <a href="#contact"    class="text-sm font-medium text-primary py-1">Connect</a>
+    </div>
   </header>
 
   <main>
@@ -166,14 +182,38 @@
         <p class="hero-line-2 text-base md:text-lg font-light opacity-90 tracking-wide max-w-xl mx-auto leading-relaxed">
           Backend engineer building scalable architectures, AI systems, and quiet infrastructure.
         </p>
-        <p class="hero-line-3 text-sm md:text-base font-light opacity-60 max-w-md mx-auto leading-loose tracking-wide">
+        <p class="hero-line-3 text-sm md:text-base font-light opacity-75 max-w-md mx-auto leading-loose tracking-wide">
           The strongest structures are the ones you stop noticing.<br />They just hold.
         </p>
       </div>
 
       <!-- Scroll cue -->
-      <div class="absolute bottom-12 left-1/2 -translate-x-1/2 opacity-40 hero-line-3">
-        <span class="material-symbols-outlined text-white text-2xl">keyboard_arrow_down</span>
+      <div class="absolute bottom-12 left-1/2 -translate-x-1/2 opacity-40 hero-line-3" aria-label="Scroll down">
+        <span class="material-symbols-outlined text-white text-2xl" aria-hidden="true">keyboard_arrow_down</span>
+      </div>
+    </section>
+
+    <!-- ─── ABOUT ───────────────────────────────────────────────────────────── -->
+    <section id="about" class="py-20 md:py-32 bg-surface-low">
+      <div class="max-w-7xl mx-auto px-6 md:px-8 grid grid-cols-1 md:grid-cols-3 gap-12 md:gap-16">
+
+        <div class="md:col-span-1 fade-up" style="transition-delay:0ms">
+          <span class="text-xs uppercase tracking-[0.3em] text-muted font-semibold">About</span>
+          <h2 class="text-3xl md:text-4xl font-light tracking-tight mt-4 text-navy leading-tight">How I<br />think.</h2>
+        </div>
+
+        <div class="md:col-span-2 space-y-5 fade-up" style="transition-delay:100ms">
+          <p class="text-base md:text-lg font-light leading-relaxed text-navy">
+            I think in systems before I think in code. My instinct is to find the structure beneath a problem — the constraints, the flows, the edges where things break — before writing a single line.
+          </p>
+          <p class="text-base font-light leading-relaxed text-muted">
+            Backend engineer at Comcast. I build Salesforce platforms, scalable infrastructure, and AI tools that stay quiet under pressure. Outside of work, I explore what machines can do when you give them agency — local LLMs, agent swarms, emergent simulations.
+          </p>
+          <p class="text-base font-light leading-relaxed text-muted">
+            I care about work that lasts.
+          </p>
+        </div>
+
       </div>
     </section>
 
@@ -347,6 +387,7 @@
                   <span class="text-xs text-muted mb-1.5 block tracking-wide">2026 — Present</span>
                   <h4 class="font-bold text-base text-navy">Development Engineer 2</h4>
                   <p class="text-primary font-medium text-sm mt-0.5">Comcast</p>
+                  <p class="text-muted font-light text-sm mt-2 leading-relaxed">Salesforce development — Apex, LWC, and JavaScript for internal and customer-facing platforms. Involved in architecture decisions, cross-system API integrations, and integration procedure design.</p>
                 </div>
 
                 <div class="relative">
@@ -354,6 +395,7 @@
                   <span class="text-xs text-muted mb-1.5 block tracking-wide">2024 — 2026</span>
                   <h4 class="font-bold text-base text-navy">Development Engineer 1</h4>
                   <p class="text-primary font-medium text-sm mt-0.5">Comcast</p>
+                  <p class="text-muted font-light text-sm mt-2 leading-relaxed">Salesforce development across internal tools and customer platforms. Built Apex classes, LWC components, and API integrations connecting Salesforce to external systems.</p>
                 </div>
               </div>
             </div>
@@ -400,6 +442,9 @@
                     </li>
                     <li class="text-muted font-light text-xs leading-relaxed flex items-start gap-1.5">
                       <span class="text-[#3399FF] shrink-0">·</span>GPIO, solenoid locks, vibration detection
+                    </li>
+                    <li class="text-muted font-light text-xs leading-relaxed flex items-start gap-1.5">
+                      <span class="text-[#3399FF] shrink-0">·</span>Shell scripting for automation &amp; system startup
                     </li>
                     <li class="text-muted font-light text-xs leading-relaxed flex items-start gap-1.5">
                       <span class="text-[#3399FF] shrink-0">·</span>RTSP camera streaming &amp; push notifications
@@ -485,7 +530,7 @@
         &copy; 2026 Shyam Sundar. Built with intentionality.
       </div>
       <div class="text-xs tracking-wide text-muted">
-        Software Engineer &middot; AI Builder &middot; Curious Systems Thinker
+        Backend Systems &middot; Salesforce &middot; AI
       </div>
     </div>
   </footer>
@@ -513,7 +558,7 @@
           }
         });
       },
-      { threshold: 0.12, rootMargin: "0px 0px -32px 0px" }
+      { threshold: 0.05, rootMargin: "0px 0px -16px 0px" }
     );
     fadeEls.forEach((el) => fadeObserver.observe(el));
 
@@ -560,6 +605,24 @@
     // Initial run
     updateHorizon();
     updateNav();
+
+    // ── Mobile hamburger menu ────────────────────────────────────────────
+    const navToggle = document.getElementById('nav-toggle');
+    const navMenu   = document.getElementById('nav-menu');
+    const navIcon   = document.getElementById('nav-icon');
+
+    navToggle.addEventListener('click', () => {
+      const isOpen = !navMenu.classList.contains('hidden');
+      navMenu.classList.toggle('hidden');
+      navIcon.textContent = isOpen ? 'menu' : 'close';
+    });
+
+    navMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navMenu.classList.add('hidden');
+        navIcon.textContent = 'menu';
+      });
+    });
 
   </script>
 
